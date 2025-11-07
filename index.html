@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Tourist Safety System - SIH Prototype</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Classy Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <!-- CDNs for Prototype Features -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script> <!-- For QR ID -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- For Dashboards -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script> <!-- Mock Encryption -->
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">🛡️ ON ALERT!!!</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#tourist">Tourist Portal</a>
+                <a href="#admin">Admin Dashboard</a>
+                <select id="languageSelector">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                </select>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section hero-card">
+            <div class="hero-content">
+                <h1 id="homeTitle">Welcome to Smart Tourist Safety Monitoring System</h1>
+                <p id="homeDesc">A secure platform using AI, Blockchain, and Geo-Fencing for tourist safety in high-risk areas like Northeast India.</p>
+                <div class="cta-buttons">
+                    <button class="btn-primary" onclick="showSection('tourist')">Get Started as Tourist</button>
+                    <button class="btn-secondary" onclick="showSection('admin')">Admin Login</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tourist Portal Section -->
+        <section id="tourist" class="section hidden">
+            <div class="card-grid">
+                <div class="card id-card">
+                    <h2 class="card-title" id="touristTitle">Digital Tourist ID Generation</h2>
+                    <form id="idForm">
+                        <input type="text" id="name" placeholder="Full Name" required>
+                        <input type="text" id="kyc" placeholder="Aadhaar/Passport Number" required>
+                        <input type="date" id="arrival" placeholder="Arrival Date" required>
+                        <input type="date" id="departure" placeholder="Departure Date" required>
+                        <input type="text" id="itinerary" placeholder="Trip Itinerary (e.g., Guwahati to Kaziranga)" required>
+                        <input type="tel" id="emergencyContact" placeholder="Emergency Contact" required>
+                        <button type="submit" class="btn-primary">Generate Digital ID</button>
+                    </form>
+                    <div id="idOutput" class="output-card hidden">
+                        <p>Your Digital ID: <span id="digitalId"></span></p>
+                        <canvas id="qrCode"></canvas>
+                        <p>Validity: <span id="validity"></span></p>
+                    </div>
+                </div>
+
+                <div class="card dashboard-card">
+                    <h3 class="card-title" id="dashTitle">Tourist Dashboard</h3>
+                    <div class="dashboard-metrics">
+                        <div class="metric">
+                            <span class="icon">📍</span>
+                            <p>Safety Score: <span id="safetyScore">Calculating...</span></p>
+                        </div>
+                        <div class="metric">
+                            <span class="icon">🗺️</span>
+                            <p>Current Location: <button class="btn-small" onclick="getLocation()">Get Location</button> <span id="location"></span></p>
+                        </div>
+                        <div class="metric alert-metric">
+                            <span class="icon">🚨</span>
+                            <button id="panicBtn" class="btn-danger" onclick="panicAlert()">Panic Button</button>
+                        </div>
+                        <label class="toggle-label"><input type="checkbox" id="trackingOptIn"> Opt-in Real-time Tracking</label>
+                        <div id="geoAlert" class="alert-box"></div>
+                        <div id="anomalyAlert" class="alert-box"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard Section -->
+        <section id="admin" class="section hidden">
+            <div class="card login-card">
+                <h2 class="card-title" id="adminTitle">Tourism & Police Dashboard</h2>
+                <form id="adminLogin">
+                    <input type="password" placeholder="Admin Password (demo: admin123)" required>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+            </div>
+            <div id="adminContent" class="hidden card-grid">
+                <div class="card chart-card">
+                    <h4 class="card-title">High-Risk Heat Map</h4>
+                    <canvas id="heatMap"></canvas>
+                </div>
+                <div class="card chart-card">
+                    <h4 class="card-title">Tourist Clusters</h4>
+                    <canvas id="clusterChart"></canvas>
+                </div>
+                <div class="card records-card">
+                    <h4 class="card-title">Recent Alerts & Records</h4>
+                    <ul id="alertList"></ul>
+                    <button class="btn-secondary" onclick="generateEFIR()">Generate E-FIR</button>
+                </div>
+                <div class="card iot-card">
+                    <h4 class="card-title">IoT Wearable Integration</h4>
+                    <label class="toggle-label"><input type="checkbox" id="iotToggle"> Enable Smart Band Monitoring</label>
+                    <p id="iotStatus">Status: Inactive</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Compliant with Data Protection Laws | End-to-End Encryption Enabled | © 2025 SIH Prototype</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
